@@ -1,0 +1,33 @@
+import os
+
+
+workspace_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+dataset_path = os.environ.get('UMATRACK_DATA_ROOT', '/path/to/datasets')
+
+
+class EnvironmentSettings:
+    def __init__(self):
+        self.workspace_dir = workspace_path
+        self.tensorboard_dir = os.path.join(workspace_path, 'tensorboard')
+        self.pretrained_networks = os.path.join(workspace_path, 'pretrained_networks')
+
+        self.lasot_dir = os.path.join(dataset_path, 'LaSOT')
+        self.got10k_dir = os.path.join(dataset_path, 'got10k')
+        self.trackingnet_dir = os.path.join(dataset_path, 'trackingnet')
+        self.coco_dir = os.path.join(dataset_path, 'coco')
+        self.imagenet_dir = os.path.join(dataset_path, 'vid')
+
+        self.lasot_lmdb_dir = os.path.join(dataset_path, 'lmdb', 'lasot_lmdb')
+        self.got10k_lmdb_dir = os.path.join(dataset_path, 'lmdb', 'Got10k_lmdb')
+        self.trackingnet_lmdb_dir = os.path.join(dataset_path, 'lmdb', 'trackingnet_lmdb')
+        self.coco_lmdb_dir = os.path.join(dataset_path, 'lmdb', 'coco_lmdb')
+        self.imagenet_lmdb_dir = os.path.join(dataset_path, 'lmdb', 'vid_lmdb')
+
+        self.lvis_dir = ''
+        self.sbd_dir = ''
+        self.imagenetdet_dir = ''
+        self.ecssd_dir = ''
+        self.hkuis_dir = ''
+        self.msra10k_dir = ''
+        self.davis_dir = ''
+        self.youtubevos_dir = ''

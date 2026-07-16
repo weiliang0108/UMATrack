@@ -1,0 +1,65 @@
+import _init_paths
+import matplotlib.pyplot as plt
+plt.rcParams['figure.figsize'] = [8, 8]
+
+from lib.test.analysis.plot_results import plot_results, print_results, print_per_sequence_results
+from lib.test.evaluation import get_dataset, trackerlist
+import argparse
+# python tracking/analysis_results_uav.py --dataset_name lasot --tracker_param baseline
+
+trackers = []
+# dataset_name = 'otb'
+"""stark"""
+# trackers.extend(trackerlist(name='stark_s', parameter_name='baseline', dataset_name=dataset_name,
+#                             run_ids=None, display_name='STARK-S50'))
+# trackers.extend(trackerlist(name='stark_st', parameter_name='baseline', dataset_name=dataset_name,
+#                             run_ids=None, display_name='STARK-ST50'))
+# trackers.extend(trackerlist(name='stark_st', parameter_name='baseline_R101', dataset_name=dataset_name,
+#                             run_ids=None, display_name='STARK-ST101'))
+parser = argparse.ArgumentParser(description='Run tracker on sequence or dataset.')
+parser.add_argument('--tracker_param', type=str, help='Name of config file.')
+parser.add_argument('--dataset_name', type=str, help='Name of config file.')
+# parser.add_argument('--run_ids', type=str, help='Name of config file.')
+# parser.add_argument('--run_ids', nargs='+', help='<Required> Set flag', required=True)
+args = parser.parse_args()
+
+# dataset_name = args.dataset_name
+args.tracker_param = 'baseline'
+args.dataset_name = 'otb'
+args.tracker_name = 'UMATrack_online'
+args.tracker_param = 'baseline'
+args.params__model = 'UMATrackOnlineScore_ep0042.pth.tar'  #
+args.params__search_area_scale = 4.5
+dataset_name = args.dataset_name
+
+
+
+tracker_params = {}
+for param in list(filter(lambda s: s.split('__')[0] == 'params' and getattr(args, s) != None, args.__dir__())):
+    tracker_params[param.split('__')[1]] = getattr(args, param)
+print(tracker_params)
+
+
+
+
+"""UMATrack"""
+trackers.extend(trackerlist(args.tracker_name, args.tracker_param,  args.dataset_name,
+                 display_name='UMATrack_online', tracker_params=tracker_params))
+"""TransT"""
+# trackers.extend(trackerlist(name='TransT_N2', parameter_name=None, dataset_name=None,
+#                             run_ids=None, display_name='TransT_N2', result_only=True))
+# trackers.extend(trackerlist(name='TransT_N4', parameter_name=None, dataset_name=None,
+#                             run_ids=None, display_name='TransT_N4', result_only=True))
+"""pytracking"""
+# trackers.extend(trackerlist('atom', 'default', None, range(0,5), 'ATOM'))
+# trackers.extend(trackerlist('dimp', 'dimp18', None, range(0,5), 'DiMP18'))
+# trackers.extend(trackerlist('dimp', 'dimp50', None, range(0,5), 'DiMP50'))
+# trackers.extend(trackerlist('dimp', 'prdimp18', None, range(0,5), 'PrDiMP18'))
+# trackers.extend(trackerlist('dimp', 'prdimp50', None, range(0,5), 'PrDiMP50'))
+
+dataset = get_dataset(dataset_name)
+# dataset = get_dataset('otb', 'nfs', 'uav', 'tc128ce')
+# plot_results(trackers, dataset, 'OTB2015', merge_results=True, plot_types=('success', 'norm_prec'),
+#              skip_missing_seq=False, force_evaluation=True, plot_bin_gap=0.05)
+print_results(trackers, dataset, dataset_name, merge_results=True, plot_types=('success', 'prec', 'norm_prec'))
+# print_results(trackers, dataset, 'UNO', merge_results=True, plot_types=('success', 'prec'))

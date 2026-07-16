@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and runtime outputs
+*.log
+tensorboard/
+visdom_logs/
+test/tracking_results/
+test/segmentation_results/
+test/result_plots/
+test/networks/
+checkpoint/
+checkpoints/
+
+# Datasets and generated data
+datasets/
+data/
+lmdb/
+
+# Model weights and large binaries
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.onnx
+external/AR/ltr/checkpoints/ltr/ARcm_seg/ARnet_seg_mask_ep0040.pth.tar
+
+# OS files
+.DS_Store
+Thumbs.db

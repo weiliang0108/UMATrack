@@ -1,0 +1,16 @@
+opencv-python
+pandas
+timm
+PyYAML
+cython
+tqdm
+jpeg4py
+tensorboard
+numpy
+scipy
+matplotlib
+easydict
+lmdb
+visdom
+Pillow
+pycocotools
